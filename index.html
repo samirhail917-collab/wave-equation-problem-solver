@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wave Equation Problem Solver</title>
+<style>body{font-family:system-ui,sans-serif;margin:0;background:#f4f7fb;color:#172033}main{max-width:760px;margin:40px auto;padding:28px;background:#fff;border-radius:16px;box-shadow:0 8px 30px #0002}.formula{background:#eaf1ff;padding:14px;border-radius:10px;font-weight:700}label{display:block;margin:14px 0 5px;font-weight:650}input{width:100%;padding:11px;border:1px solid #aab;border-radius:8px;box-sizing:border-box}button{margin:18px 8px 0 0;padding:11px 18px;border:0;border-radius:9px;background:#175ddc;color:#fff;font-weight:700;cursor:pointer}#out,#practice{background:#f0f7ef;padding:14px;border-radius:10px;margin-top:18px;white-space:pre-line}footer{margin-top:26px;color:#526;font-size:.92rem}</style></head>
+<body><main><h1>Wave Equation Problem Solver</h1>
+<p>A study tool for wave problems. Enter any two values, leave the unknown blank, and read the worked steps.</p>
+<p class="formula">wave speed = frequency × wavelength • frequency = speed ÷ wavelength • wavelength = speed ÷ frequency</p>
+<label>Wave speed (m/s)<input id="speed" type="number" step="any" placeholder="Leave blank if unknown"></label>
+<label>Frequency (Hz)<input id="freq" type="number" step="any" placeholder="Leave blank if unknown"></label>
+<label>Wavelength (m)<input id="lambda" type="number" step="any" placeholder="Leave blank if unknown"></label>
+<button onclick="solve()">Solve with steps</button><button onclick="question()">New practice question</button>
+<div id="out">Example: frequency 5 Hz, wavelength 2 m gives wave speed 10 m/s.</div>
+<div id="practice">Press New practice question, work it out, then use the solver to check.</div>
+<footer>Open source under the MIT Licence. Built with plain HTML, CSS and JavaScript, with no external libraries. Spotted an error or have an idea? <a href="https://github.com/samirhail917-collab/wave-equation-problem-solver/issues">Open a GitHub Issue</a>.</footer></main>
+<script>
+const v=id=>{const x=document.getElementById(id).value;return x===""?null:Number(x)};
+const fmt=x=>Math.round(x*1000000)/1000000;
+function solve(){const speed=v('speed'),freq=v('freq'),lambda=v('lambda'),out=document.getElementById('out');
+if([speed,freq,lambda].filter(x=>x!==null).length!==2){out.textContent='Enter exactly two values and leave the unknown blank.';return;}
+if([speed,freq,lambda].some(x=>x!==null&&(!isFinite(x)||x<0))){out.textContent='Please use non-negative numbers.';return;}
+if(speed===null){out.textContent='Step 1: wave speed = frequency x wavelength\nStep 2: wave speed = '+freq+' x '+lambda+'\nAnswer: wave speed = '+fmt(freq*lambda)+' m/s';}
+else if(freq===null){if(lambda===0){out.textContent='Wavelength cannot be zero when finding frequency.';return;}out.textContent='Step 1: frequency = wave speed / wavelength\nStep 2: frequency = '+speed+' / '+lambda+'\nAnswer: frequency = '+fmt(speed/lambda)+' Hz';}
+else{if(freq===0){out.textContent='Frequency cannot be zero when finding wavelength.';return;}out.textContent='Step 1: wavelength = wave speed / frequency\nStep 2: wavelength = '+speed+' / '+freq+'\nAnswer: wavelength = '+fmt(speed/freq)+' m';}}
+function question(){const f=2+Math.floor(Math.random()*20),l=2+Math.floor(Math.random()*12);document.getElementById('practice').textContent='Practice: A wave has frequency '+f+' Hz and wavelength '+l+' m. What is its speed? Hint: speed = frequency x wavelength. Check with the solver above.';}
+</script></body></html>
